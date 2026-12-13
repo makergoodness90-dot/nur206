@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار التقييم الصحي التمريضي — جامعة العلوم والتكنولوجيا الأردنية</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      color: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-title h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .header-title p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .student-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .timer-box {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-box.urgent {
+      background: #dc2626;
+      border-color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 18px 0 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: 0.15s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .form-group input.invalid {
+      border-color: var(--danger);
+      background: #fff5f5;
+    }
+
+    .validation-alert {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .stat-tile {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .stat-tile .k {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stat-tile .v {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 9px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      direction: ltr;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #0f766e;
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #eff6ff;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      border-radius: 7px;
+    }
+
+    /* تخطيط الاختبار مع قائمة الأسئلة إلى يمين الشاشة في RTL */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .right-sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      position: sticky;
+      top: 84px;
+    }
+
+    .right-sidebar h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-sample {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .q-list-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .q-nav-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .q-nav-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .q-nav-btn.answered {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .q-nav-btn.current {
+      outline: 3px solid var(--primary);
+      background: #dbeafe;
+      color: var(--primary-dark);
+    }
+
+    .q-nav-btn.answered.current {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .progress-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .badge-file {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-easy {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-medium {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge-hard {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* حجم الخط 16px للأسئلة والإجابات */
+    .question-prompt {
+      direction: ltr;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+    }
+
+    .options-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.15s;
+    }
+
+    .option-row:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-row.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.14);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .score-card {
+      text-align: center;
+      padding: 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #f0fdfa);
+      border: 1px solid #bae6fd;
+      margin-bottom: 22px;
+    }
+
+    .score-value {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      direction: ltr;
+    }
+
+    .review-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .review-item.correct {
+      border-right: 6px solid var(--success);
+    }
+
+    .review-item.wrong {
+      border-right: 6px solid var(--danger);
+    }
+
+    .review-ans-line {
+      direction: ltr;
+      text-align: left;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .feedback-panel {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .feedback-en {
+      direction: ltr;
+      text-align: left;
+      font-size: 15px;
+    }
+
+    .feedback-ar {
+      direction: rtl;
+      text-align: right;
+      font-size: 15px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #f87171;
+      color: #450a0a;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>جامعة العلوم والتكنولوجيا الأردنية (JUST) — كلية التمريض</h1>
+        <p>اختبار التقييم الصحي التمريضي — بنك 160 سؤالاً (40 سؤالاً لكل ملف)</p>
+      </div>
+      <div class="header-right">
+        <div id="studentHeaderInfo" class="student-badge hidden"></div>
+        <div id="timerBox" class="timer-box">
+          <span>⏱</span>
+          <span id="timerText">50:00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الصفحة الرئيسية: إدخال بيانات الطالب والتعليمات -->
+    <section id="startSection" class="card">
+      <h2>الصفحة الرئيسية — تسجيل بيانات الطالب</h2>
+      <p style="margin-top: 6px; color: var(--muted);">
+        يرجى إدخال الاسم الكامل والرقم الجامعي للبدء بالاختبار. لا يمكن الدخول إلى الاختبار إذا كان أي من الحقلين فارغاً.
+      </p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="studentNameInput">اسم الطالب الكامل *</label>
+          <input
+            type="text"
+            id="studentNameInput"
+            placeholder="مثال: سارة محمود العلي"
+            autocomplete="name"
+          />
+        </div>
+        <div class="form-group">
+          <label for="studentIdInput">الرقم الجامعي *</label>
+          <input
+            type="text"
+            id="studentIdInput"
+            placeholder="مثال: 2023110045"
+            inputmode="numeric"
+          />
+        </div>
+      </div>
+
+      <div id="validationMsg" class="validation-alert hidden"></div>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="k">إجمالي بنك الأسئلة</div>
+          <div class="v">160 سؤالاً (40 لكل ملف)</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">عينة كل اختبار عشوائي</div>
+          <div class="v">40 سؤالاً (10 لكل ملف)</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">توزيع المستويات لكل ملف</div>
+          <div class="v">3 سهل · 4 متوسط · 3 صعب</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">المدة والعلامة النهائية</div>
+          <div class="v">50 دقيقة · من 60 علامة</div>
+        </div>
+      </div>
+
+      <button type="button" id="startExamBtn" class="btn btn-success">Start Exam</button>
+    </section>
+
+    <!-- شاشة الاختبار -->
+    <section id="examSection" class="hidden">
+      <div class="exam-layout">
+        <!-- قائمة الأسئلة إلى يمين الشاشة -->
+        <aside class="right-sidebar">
+          <h3>قائمة الأسئلة (40)</h3>
+          <div class="legend">
+            <span><i class="dot-sample" style="background: var(--accent);"></i> مجاب</span>
+            <span><i class="dot-sample" style="background: #dbeafe; border: 2px solid var(--primary);"></i> الحالي</span>
+            <span><i class="dot-sample" style="background: #f8fafc; border: 1px solid var(--border);"></i> غير مجاب</span>
+          </div>
+          <div id="questionNavGrid" class="q-list-grid"></div>
+        </aside>
+
+        <!-- منطقة عرض السؤال الحالي -->
+        <div class="card" style="margin-bottom: 0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; font-weight:700;">
+            <span id="qProgressLabel">السؤال 1 من 40</span>
+            <span id="answeredLabel" style="color: var(--accent);">تمت الإجابة: 0 / 40</span>
+          </div>
+          <div class="progress-wrap">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+
+          <div id="questionStage"></div>
+
+          <div class="footer-actions">
+            <div style="display:flex; gap:10px;">
+              <button type="button" id="prevQuestionBtn" class="btn btn-outline">Previous</button>
+              <button type="button" id="nextQuestionBtn" class="btn">Next</button>
+            </div>
+            <button type="button" id="finishExamBtn" class="btn btn-success">Submit Exam</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شاشة النتائج والتغذية الراجعة -->
+    <section id="resultSection" class="card hidden">
+      <div class="score-card">
+        <div id="resultStudentMeta" style="font-size: 1rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 6px;"></div>
+        <div style="font-size: 0.95rem; color: var(--muted); font-weight: 600;">العلامة النهائية</div>
+        <div id="finalScoreDisplay" class="score-value">0.0 / 60</div>
+        <div id="correctCountDisplay" style="margin-top: 6px; font-weight: 600;"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+        <h3>تفاصيل الإجابات والتغذية الراجعة</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" id="translateAllBtn" class="btn btn-accent btn-sm">Translate All Feedback to Arabic</button>
+          <button type="button" id="restartExamBtn" class="btn btn-sm">New Random Exam (40 Questions)</button>
+          <button type="button" id="backHomeBtn" class="btn btn-outline btn-sm">Back to Home</button>
+        </div>
+      </div>
+
+      <div id="reviewList"></div>
+    </section>
+  </main>
+
+  <script>
+    const FILE_NAMES = {
+      PVS: "Peripheral Vascular System",
+      THORAX: "Thorax and Lungs",
+      CARDIAC: "Assessment of Cardiac System",
+      EYES: "Eyes"
+    };
+
+    const DIFF_AR = {
+      easy: "سهل",
+      medium: "متوسط",
+      hard: "صعب"
+    };
+
+    // بنك الأسئلة الأساسي (40 سؤالاً لكل ملف من الملفات الأربعة = 160 سؤالاً)
+    const BASE_QUESTIONS = {
+      PVS: [
+        { diff: "easy", q: "Which blood vessels carry oxygenated blood away from the heart to body tissues?", opts: ["Arteries", "Veins", "Lymphatic capillaries", "Venules"], ans: 0, fbEn: "Arteries carry oxygenated blood from the heart to body tissues through strong, elastic, muscular walls.", fbAr: "الشرايين تنقل الدم المؤكسج من القلب إلى أنسجة الجسم عبر جدران قوية ومرنة وعضلية." },
+        { diff: "easy", q: "What is the normal expected pulse amplitude grade on the standard pulse scale?", opts: ["2+", "0", "1+", "3+"], ans: 0, fbEn: "On the standard pulse scale, 2+ represents a brisk, expected (normal) pulse.", fbAr: "على مقياس قوة النبض المعتمد، تمثل الدرجة 2+ نبضاً واضحاً وطبيعياً متوقعاً." },
+        { diff: "easy", q: "Where is the dorsalis pedis pulse palpated?", opts: ["Dorsum of the foot, lateral to the extensor tendon of the big toe", "Behind the medial malleolus", "In the antecubital fossa", "Over the inguinal ligament"], ans: 0, fbEn: "The dorsalis pedis pulse is palpated on the dorsum of the foot just lateral to the big toe extensor tendon.", fbAr: "يُجس نبض ظهر القدم (Dorsalis pedis) على ظهر القدم وحشياً لوتر باسطة إبهام القدم الكبير." },
+        { diff: "easy", q: "Where is the posterior tibial pulse palpated?", opts: ["Behind the medial malleolus of the ankle", "On the lateral aspect of the wrist", "In the popliteal fossa only", "Over the sternal angle"], ans: 0, fbEn: "The posterior tibial pulse is palpated behind the medial malleolus of the ankle.", fbAr: "يُجس نبض الظنبوبي الخلفي خلف الكعب الإنسي للكاحل." },
+        { diff: "easy", q: "What room temperature is recommended during peripheral vascular examination?", opts: ["22 degrees Celsius", "14 degrees Celsius", "30 degrees Celsius", "10 degrees Celsius"], ans: 0, fbEn: "Keep room temperature around 22°C to avoid vasoconstriction or vasodilation.", fbAr: "يُفضل ضبط حرارة الغرفة عند نحو 22 درجة مئوية لتجنب انقباض أو توسع الأوعية." },
+        { diff: "easy", q: "Which duct drains lymph from the right upper side of the body?", opts: ["Right lymphatic duct", "Thoracic duct", "Cisterna chyli", "Portal vein"], ans: 0, fbEn: "The right lymphatic duct drains the upper right side of the body, while the thoracic duct drains the rest.", fbAr: "القناة اللمفاوية اليمنى تصرف اللمف من الجزء العلوي الأيمن، بينما تصرف القناة الصدرية بقية الجسم." },
+        { diff: "easy", q: "Which lymph nodes drain the breast and upper arm?", opts: ["Axillary lymph nodes", "Inguinal lymph nodes", "Popliteal lymph nodes", "Submental lymph nodes"], ans: 0, fbEn: "Axillary lymph nodes drain the breast and upper arm.", fbAr: "العقد اللمفاوية الإبطية تصرف اللمف من الثدي والطرف العلوي." },
+        { diff: "easy", q: "What is the normal Ankle-Brachial Index (ABI) range?", opts: ["0.90 - 1.40", "< 0.50", "0.20 - 0.40", "1.60 - 2.00"], ans: 0, fbEn: "Normal ABI is 0.90 to 1.40 because ankle systolic pressure is normally slightly higher than brachial.", fbAr: "المدى الطبيعي لمؤشر الكاحل العضدي (ABI) هو 0.90 إلى 1.40." },
+        { diff: "easy", q: "Which test checks ulnar artery patency before radial artery puncture?", opts: ["Allen test", "Tinel test", "Romberg test", "Weber test"], ans: 0, fbEn: "The Allen test evaluates hand arterial perfusion and confirms ulnar artery patency prior to radial puncture.", fbAr: "اختبار ألين يقيّم تروية اليد ويتحقق من سالكية الشريان الزندي قبل وخز الشريان الكعبري." },
+        { diff: "easy", q: "What does a pulse amplitude grade of 0 mean?", opts: ["Absent, unable to palpate", "Normal brisk pulse", "Slightly diminished pulse", "Bounding pulse"], ans: 0, fbEn: "A pulse grade of 0 means the pulse is absent and cannot be palpated.", fbAr: "الدرجة 0 في قوة النبض تعني غياب النبض وعدم القدرة على جسه." },
+        { diff: "easy", q: "What is intermittent claudication?", opts: ["Leg pain or cramping on exertion relieved by rest", "Painless ankle edema after sitting", "Sudden visual loss in one eye", "Epigastric pain after meals"], ans: 0, fbEn: "Intermittent claudication is ischemic leg pain/cramping during exertion that improves with rest.", fbAr: "العرج المتقطع هو ألم أو تشنج في الساق عند المجهود يزول بالراحة." },
+        { diff: "easy", q: "Which organ filters microorganisms and destroys old red blood cells?", opts: ["Spleen", "Thyroid", "Pancreas", "Adrenal gland"], ans: 0, fbEn: "The spleen destroys old RBCs, produces antibodies, stores RBCs, and filters microorganisms from blood.", fbAr: "الطحال يحطم خلايا الدم الحمراء الهرمة وينتج الأجسام المضادة ويرشح الميكروبات من الدم." },
+        { diff: "easy", q: "What does a pulse grade of 3+ indicate?", opts: ["Bounding pulse", "Absent pulse", "Weak diminished pulse", "Normal expected pulse"], ans: 0, fbEn: "On the pulse scale, 3+ denotes a bounding pulse.", fbAr: "على مقياس قوة النبض، تشير الدرجة 3+ إلى نبض قافز (Bounding)." },
+        { diff: "easy", q: "How long does a patient typically stay supine after arteriography?", opts: ["4 - 6 hours", "15 minutes", "1 hour", "36 hours"], ans: 0, fbEn: "After arteriography, the patient generally remains supine for 4-6 hours and keeps the pressure dressing intact.", fbAr: "بعد تصوير الشرايين، يبقى المريض مستلقياً على ظهره لمدة 4 إلى 6 ساعات مع بقاء الضماد الضاغط." },
+
+        { diff: "medium", q: "An ABI value below 0.90 is diagnostic of which condition?", opts: ["Peripheral arterial disease (PAD)", "Normal arterial circulation", "Calcified noncompressible vessels", "Physiological vasodilation"], ans: 0, fbEn: "An ABI < 0.90 diagnoses PAD, with values < 0.50 indicating severe PAD.", fbAr: "قيمة ABI أقل من 0.90 تشخص مرض الشرايين المحيطية (PAD)، وأقل من 0.50 يدل على إصابة شديدة." },
+        { diff: "medium", q: "Which skin finding is characteristic of chronic venous insufficiency?", opts: ["Brown pigmentation and marked edema", "Pallor on elevation with gangrene risk", "Absent hair over toes with cool skin", "Dusky rubor on dependency only"], ans: 0, fbEn: "Chronic venous insufficiency commonly causes marked edema, brown pigmentation around ankles, and medial malleolar ulcers.", fbAr: "القصور الوريدي المزمن يسبب وذمة واضحة وتصبغاً بنياً حول الكاحل وتقرحات قرب الكعب الإنسي." },
+        { diff: "medium", q: "How long does a 3+ pitting edema indentation typically take to rebound?", opts: ["About 30 seconds", "About 15 seconds", "More than 30 seconds", "Instantaneous (< 2 seconds)"], ans: 0, fbEn: "3+ pitting edema leaves a deeper indentation taking around 30 seconds to rebound; 2+ takes ~15s and 4+ >30s.", fbAr: "الوذمة الانطباعية 3+ تستغرق نحو 30 ثانية للعودة؛ بينما 2+ نحو 15 ثانية و4+ أكثر من 30 ثانية." },
+        { diff: "medium", q: "Where are epitrochlear lymph nodes palpated?", opts: ["Medial surface of the arm, ~3 cm above the elbow", "Below the inguinal ligament", "Over the mastoid process", "In the supraclavicular notch"], ans: 0, fbEn: "Epitrochlear nodes are palpated on the medial surface of the arm about 3 cm above the elbow.", fbAr: "تُجس العقد فوق اللقمة على السطح الإنسي للذراع بحوالي 3 سم فوق المرفق." },
+        { diff: "medium", q: "When performing the Allen test, how quickly should palm flushing return after releasing ulnar pressure?", opts: ["Within 3 - 5 seconds", "Within 20 - 30 seconds", "Within 45 - 60 seconds", "After 2 minutes"], ans: 0, fbEn: "Normal flushing of the palm occurs within 3 to 5 seconds after releasing pressure over the ulnar artery.", fbAr: "يعود الاحمرار الطبيعي لراحة اليد خلال 3 إلى 5 ثوانٍ بعد تحرير الضغط عن الشريان الزندي." },
+        { diff: "medium", q: "Which bilateral leg circumference difference suggests lower-extremity edema?", opts: ["More than 1 cm above ankle or > 2 cm at calf", "Equal measurements bilaterally", "Difference of 2 mm at mid-thigh", "Difference < 0.3 cm at ankle"], ans: 0, fbEn: "A difference > 1 cm just above the ankle or > 2 cm at the calf is unusual in normal adults and suggests edema.", fbAr: "الفرق لأكثر من 1 سم فوق الكاحل أو 2 سم عند بطة الساق غير معتاد في الطبيعي ويشير إلى وذمة." },
+        { diff: "medium", q: "Which preparation is required before an arteriogram?", opts: ["NPO 6-8 hours, signed consent, patient weight for contrast dose, and site shaving", "No fasting and no consent required", "Immediate ambulation before and after", "Oral beta-blockers 10 minutes before"], ans: 0, fbEn: "Before arteriography, the patient is NPO 6-8 hours, signs consent, is weighed for dye dose, and has the site shaved.", fbAr: "قبل تصوير الشرايين: صيام 6-8 ساعات، موافقة خطية، معرفة الوزن لحساب جرعة الصبغة، وحلاقة الموضع." },
+        { diff: "medium", q: "How should a Doppler ultrasonic probe be held to detect weak pulses?", opts: ["With light pressure at roughly a 45-degree angle after applying gel", "With firm pressure at 90 degrees without gel", "Pressed hard against bone without gel", "Held horizontally at 0 degrees"], ans: 0, fbEn: "Apply gel, use light pressure so vessels are not compressed shut, and angle the Doppler probe at about 45 degrees.", fbAr: "يُوضع الجل مع ضغط خفيف لعدم إغلاق الوعاء وبزاوية تقارب 45 درجة لسماع النبضات الضعيفة." },
+        { diff: "medium", q: "Which criterion is part of screening for abdominal aortic aneurysm (AAA)?", opts: ["Aortic diameter >= 3 cm or age > 55 with risk factors", "Age under 20 with normal blood pressure", "ABI > 1.40 with no smoking history", "Hypothermia and bradycardia only"], ans: 0, fbEn: "AAA screening includes aortic diameter >= 3 cm, age > 55, smoking, family history, CAD, PAD, HTN, or hypercholesterolemia.", fbAr: "فحص تمدد الشريان الأورطي البطني يشمل القطر >= 3 سم أو العمر > 55 مع عوامل الخطورة كالتدخين أو أمراض الشرايين." },
+        { diff: "medium", q: "What does venography evaluate?", opts: ["Veins, venous valves, clots, or obstructions via contrast X-ray", "Coronary artery lumen diameter", "Alveolar ventilation-perfusion ratio", "Optic nerve cupping"], ans: 0, fbEn: "Venography uses X-ray after contrast injection to visualize veins, valves, clots, or obstructions.", fbAr: "تصوير الأوردة يستخدم الأشعة السينية بعد حقن الصبغة لإظهار الأوردة والصمامات والجلطات أو الانسدادات." },
+        { diff: "medium", q: "Why are veins more distensible than arteries?", opts: ["Veins have thinner walls, less smooth muscle, and lower pressure", "Veins have thicker elastic walls and higher pressure", "Veins lack endothelial lining", "Veins pump blood at high arterial pressure"], ans: 0, fbEn: "Veins form a low-pressure system with thinner walls and less smooth muscle/elastic tissue, making them more distensible.", fbAr: "الأوردة نظام منخفض الضغط بجدران أرق وعضلات ملساء أقل، مما يجعلها أكثر قابلية للتمدد." },
+        { diff: "medium", q: "Where is the horizontal group of superficial inguinal lymph nodes located?", opts: ["Below the inguinal ligament", "Above the clavicle", "Behind the knee joint", "At the medial elbow"], ans: 0, fbEn: "The horizontal inguinal lymph nodes lie below the inguinal ligament.", fbAr: "المجموعة الأفقية للعقد اللمفاوية الإربية تقع أسفل الرباط الإربي." },
+        { diff: "medium", q: "What does 2+ pitting edema indicate on the edema grading scale?", opts: ["Slight indentation taking about 15 seconds to rebound", "Barely detectable impression", "Deep indentation taking > 30 seconds", "Absent pitting"], ans: 0, fbEn: "2+ pitting edema produces a slight indentation that takes around 15 seconds to rebound.", fbAr: "الوذمة الانطباعية 2+ تحدث انخفاضاً طفيفاً يستغرق نحو 15 ثانية للعودة." },
+        { diff: "medium", q: "Which medication is specifically noted during health history taking for peripheral vascular assessment?", opts: ["Oral contraceptives", "Insulin glargine", "Levothyroxine", "Acetaminophen"], ans: 0, fbEn: "The vascular health history notes asking about medications such as oral contraceptives.", fbAr: "تشير القصة الصحية للفحص الوعائي إلى السؤال عن الأدوية مثل موانع الحمل الفموية." },
+
+        { diff: "hard", q: "An ABI greater than 1.40 most likely indicates:", opts: ["Noncompressible calcified vessel walls", "Severe lower-extremity arterial occlusion", "Normal arterial compliance", "Acute superficial phlebitis"], ans: 0, fbEn: "An ABI > 1.40 indicates noncompressible calcified arteries (often seen in diabetes or CKD), requiring alternative assessment.", fbAr: "قيمة ABI أعلى من 1.40 تشير إلى تكلس جدران الشرايين وعدم قابليتها للانضغاط (كما في السكري)." },
+        { diff: "hard", q: "Which color change is characteristic of chronic arterial insufficiency?", opts: ["Pale on elevation and dusky red on dependency", "Brownish ankle pigmentation with marked edema", "Normal skin color with warm ankles", "Uniformly cyanotic with bounding pulses"], ans: 0, fbEn: "Arterial insufficiency causes pallor when the leg is elevated and dusky rubor when dependent.", fbAr: "القصور الشرياني يسبب شحوباً عند رفع الساق واحمراراً داكناً عند تدليها." },
+        { diff: "hard", q: "How should the nurse palpate for venous tenderness in suspected DVT?", opts: ["Palpate groin medial to femoral pulse and gently palpate calf", "Palpate both carotid arteries simultaneously", "Percuss over the sternum", "Apply a tourniquet above the knee for 15 minutes"], ans: 0, fbEn: "To check venous tenderness in DVT, palpate the groin just medial to the femoral pulse and palpate the calf.", fbAr: "لتحري الإيلام الوريدي في خثار الأوردة العميقة، يُجس المغبن إنسي النبض الفخذي وتُجس بطة الساق." },
+        { diff: "hard", q: "When should screening for renal artery disease start with ultrasound?", opts: ["HTN onset < age 30, severe HTN > 55, accelerated HTN, or worsening renal function on drug therapy", "Mild ankle swelling after standing all day", "Intermittent calf ache relieved by rest", "Normal blood pressure with varicose veins"], ans: 0, fbEn: "Renal artery screening starts with ultrasound in HTN <30 yrs, severe HTN >55 yrs, accelerated HTN, or renal decline after therapy.", fbAr: "يبدأ فحص الشريان الكلوي بالأمواج فوق الصوتية عند فرط الضغط قبل سن 30، أو الشديد بعد 55، أو المتسارع، أو تدهور الكلى مع العلاج." },
+        { diff: "hard", q: "What is the vital sign monitoring schedule after arteriography stated in the lecture?", opts: ["Every 15 minutes for the first hour, then every 2-4 hours", "Every 2 hours from the start", "Once after 6 hours", "Every 5 minutes for 3 hours"], ans: 0, fbEn: "After arteriography, vital signs are monitored every 15 minutes for the first hour, then every 2-4 hours, with pulse checks.", fbAr: "بعد تصوير الشرايين، تُقاس العلامات الحيوية كل 15 دقيقة في الساعة الأولى، ثم كل 2-4 ساعات مع مراقبة النبض." },
+        { diff: "hard", q: "Which feature distinguishes arterial ulcers from venous ulcers in the lecture?", opts: ["Arterial ulcers occur on toes/trauma sites and may develop gangrene; venous ulcers occur near medial ankle without gangrene", "Arterial ulcers occur at medial ankle with brown pigment; venous ulcers occur on toes with gangrene", "Both occur exclusively on the anterior thigh", "Venous ulcers always cause absent pedal pulses"], ans: 0, fbEn: "Arterial ulcers appear on toes or trauma sites and may progress to gangrene, whereas venous ulcers occur near the medial ankle and do not develop gangrene.", fbAr: "التقرحات الشريانية تظهر على الأصابع أو مواضع الرضوض وقد تسبب غنغرينا، بينما الوريدية قرب الكعب الإنسي ولا تسبب غنغرينا." },
+        { diff: "hard", q: "What does disrupted or obstructed blood flow on neck Doppler ultrasonography suggest?", opts: ["Potential stroke risk", "Normal laminar flow", "Absence of arterial narrowing", "Normal venous valves"], ans: 0, fbEn: "Disrupted or obstructed blood flow in neck arteries on Doppler ultrasound may indicate risk of stroke.", fbAr: "اضطراب أو انسداد الجريان في شرايين الرقبة عبر دوبلر قد يشير لخطر السكتة الدماغية." },
+        { diff: "hard", q: "What is the normal sequence of lymph fluid movement along the pressure gradient?", opts: ["Blood capillaries -> Interstitial fluid -> Lymph capillaries -> Lymph veins/ducts -> Large veins", "Large veins -> Lymph ducts -> Interstitial fluid -> Blood capillaries", "Lymph ducts -> Blood capillaries -> Venules", "Arterioles -> Venules -> Lymph nodes"], ans: 0, fbEn: "Fluid moves from blood capillaries to interstitial fluid, then into lymph capillaries, lymph vessels/ducts, and large veins.", fbAr: "ينتقل السائل من الشعيرات الدموية إلى الخلالي ثم الشعيرات والأوعية والقنوات اللمفاوية وصولاً للأوردة الكبيرة." },
+        { diff: "hard", q: "Which group is explicitly identified at risk for lower-extremity atherosclerotic PAD?", opts: ["Age > 65, age > 50 with diabetes and smoking, or exertional leg symptoms", "Healthy adults aged 20-25 without risk factors", "Newborns with normal pulses", "Patients with normal ABI and no symptoms"], ans: 0, fbEn: "Risk groups for lower-extremity PAD include age >65, age >50 with diabetes and smoking, or exertional leg symptoms.", fbAr: "الفئات المعرضة لـ PAD تشمل من هم فوق 65 عاماً، أو فوق 50 مع سكري وتدخين، أو من لديهم أعراض جهد في الساق." },
+        { diff: "hard", q: "What is the role of the thymus in children?", opts: ["Important in T-lymphocyte development of the immune system", "Destroys senescent red blood cells", "Secretes insulin", "Stores bile"], ans: 0, fbEn: "The thymus is important in T-lymphocyte development in children.", fbAr: "الغدة الزعترية مهمة لتطور الخلايا اللمفاوية التائية (T-lymphocytes) في الجهاز المناعي لدى الأطفال." },
+        { diff: "hard", q: "How is a renal arteriogram performed via femoral catheterization?", opts: ["A radiopaque catheter is guided via femoral artery into the abdominal aorta to renal artery level under fluoroscopy", "Contrast is injected into the radial vein without fluoroscopy", "Catheter is passed through the superior vena cava only", "Sound waves alone are used without contrast"], ans: 0, fbEn: "A radiopaque catheter is threaded via the femoral artery into the abdominal aorta to the renal arteries under fluoroscopy.", fbAr: "يُمرر القثطار الظليل عبر الشريان الفخذي إلى الأبهر البطني بمستوى الشرايين الكلوية تحت التنظير الفلوري." },
+        { diff: "hard", q: "Which practice helps avoid confusing the examiner's pulse with the patient's pulse?", opts: ["Count your own pulse first if unsure, and vary finger pressure gently", "Press firmly with the thumb for a full minute", "Palpate both carotid arteries at once", "Skip bilateral comparison"], ans: 0, fbEn: "Vary pressure gently to detect weak pulsations and count your own pulse first if uncertain.", fbAr: "غيّر الضغط بلطف لتحري النبضات الضعيفة واحسب نبضك أولاً إذا لم تكن متأكداً." }
+      ],
+
+      THORAX: [
+        { diff: "easy", q: "Which landmark at the 2nd rib marks the site of tracheal bifurcation anteriorly?", opts: ["Sternal angle (Angle of Louis)", "Xiphoid process", "12th rib", "Costal margin"], ans: 0, fbEn: "The sternal angle (angle of Louis) lies at the 2nd rib and marks the tracheal bifurcation anteriorly.", fbAr: "الزاوية القصية (زاوية لويس) تقع عند الضلع الثاني وتحدد تفرع الرغامى أمامياً." },
+        { diff: "easy", q: "How many lobes are in the right lung versus the left lung?", opts: ["Right has 3 lobes; left has 2 lobes", "Right has 2 lobes; left has 3 lobes", "Both have 3 lobes", "Both have 2 lobes"], ans: 0, fbEn: "The right lung has 3 lobes (upper, middle, lower) and the left lung has 2 lobes (upper, lower).", fbAr: "الرئة اليمنى تتكون من 3 فصوص واليسرى من فصين." },
+        { diff: "easy", q: "What is the normal adult anteroposterior (AP) to transverse diameter ratio?", opts: ["1:2 (0.7 - 0.9)", "1:1 (> 0.9)", "2:1", "1:5"], ans: 0, fbEn: "Normal adult AP to transverse diameter ratio is 1:2.", fbAr: "النسبة الطبيعية للقطر الأمامي الخلفي إلى المستعرض في البالغين هي 1:2." },
+        { diff: "easy", q: "What is the normal adult respiratory rate per minute?", opts: ["14 - 20 breaths/min", "5 - 9 breaths/min", "28 - 36 breaths/min", "35 - 45 breaths/min"], ans: 0, fbEn: "Normal adult respiratory rate is 14-20 breaths/min (tachypnea is >25/min).", fbAr: "معدل التنفس الطبيعي للبالغين هو 14 إلى 20 نفساً في الدقيقة." },
+        { diff: "easy", q: "Which normal breath sound has inspiration longer than expiration over most lung fields?", opts: ["Vesicular", "Bronchial", "Tracheal", "Bronchovesicular"], ans: 0, fbEn: "Vesicular breath sounds have longer inspiration than expiration and are heard over most of both lungs.", fbAr: "الأصوات الحويصلية يكون الشهيق فيها أطول من الزفير وتُسمع على معظم الرئتين." },
+        { diff: "easy", q: "What is orthopnea?", opts: ["Difficulty breathing when lying flat that improves sitting up", "Coughing up pink frothy sputum", "High-pitched whistling during sleep only", "Bluish nail beds without dyspnea"], ans: 0, fbEn: "Orthopnea is shortness of breath when lying supine that is relieved by sitting upright.", fbAr: "ضيق التنفس الاضطجاعي هو صعوبة التنفس عند الاستلقاء وتتحسن بالجلوس." },
+        { diff: "easy", q: "What is the functional unit of the respiratory tract?", opts: ["Acinus", "Trachea", "Epiglottis", "Carina"], ans: 0, fbEn: "The acinus (respiratory bronchioles, alveolar ducts, alveolar sacs, and alveoli) is the functional unit of the respiratory tract.", fbAr: "العنيبة الرئوية (Acinus) هي الوحدة الوظيفية للجهاز التنفسي." },
+        { diff: "easy", q: "Which percussion sound is normally heard over healthy air-filled lungs?", opts: ["Resonance", "Tympany", "Flatness", "Dullness"], ans: 0, fbEn: "Resonance is the normal percussion note over healthy lungs.", fbAr: "الرنين (Resonance) هو الصوت الطبيعي عند قرع الرئة السليمة." },
+        { diff: "easy", q: "What is normal diaphragmatic excursion in adults?", opts: ["3 to 5.5 cm", "0.5 cm", "9 to 12 cm", "1 cm"], ans: 0, fbEn: "Normal diaphragmatic excursion between maximal expiration and inspiration is 3 to 5.5 cm.", fbAr: "حركة الحجاب الحاجز الطبيعية في البالغين هي 3 إلى 5.5 سم." },
+        { diff: "easy", q: "Which ribs are floating ribs?", opts: ["Ribs 11 and 12", "Ribs 1 and 2", "Ribs 5 and 6", "Ribs 7 and 8"], ans: 0, fbEn: "Ribs 11 and 12 are floating ribs without anterior attachment.", fbAr: "الضلعان 11 و12 هما الضلعان العائمان." },
+        { diff: "easy", q: "What is hemoptysis?", opts: ["Coughing up blood from the lung", "Difficulty swallowing", "Chest wall bruising", "Excessive sweating"], ans: 0, fbEn: "Hemoptysis is coughing up blood originating from the respiratory tract/lungs.", fbAr: "نفث الدم هو السعال المصحوب بدم قادم من الرئة." },
+        { diff: "easy", q: "What is the usual NPO duration before a bronchoscopy?", opts: ["6 - 12 hours", "30 minutes", "No fasting needed", "48 hours"], ans: 0, fbEn: "Patients are typically NPO for 6-12 hours before bronchoscopy and sign consent.", fbAr: "يُصوم المريض عادةً 6 إلى 12 ساعة قبل تنظير القصبات مع أخذ الموافقة." },
+        { diff: "easy", q: "How does air appear on a chest X-ray?", opts: ["Black", "Bright white", "Dense bone white", "Silver"], ans: 0, fbEn: "On a chest X-ray, air appears black.", fbAr: "يظهر الهواء باللون الأسود في صورة الأشعة الصدرية." },
+        { diff: "easy", q: "What is the normal adult pulse-to-respiration ratio?", opts: ["4:1", "1:1", "8:1", "12:1"], ans: 0, fbEn: "The normal pulse-to-respiration ratio in adults is 4:1.", fbAr: "النسبة الطبيعية بين النبض والتنفس في البالغين هي 4:1." },
+
+        { diff: "medium", q: "What is the primary normal stimulus to breathe in the brainstem respiratory center?", opts: ["Increase of CO2 in blood (hypercapnia)", "Low blood CO2", "High blood oxygen", "Alkalosis"], ans: 0, fbEn: "Increased blood CO2 (hypercapnia) is the primary normal stimulus to breathe.", fbAr: "ارتفاع ثاني أكسيد الكربون في الدم هو المحفز الطبيعي الأساسي للتنفس." },
+        { diff: "medium", q: "Why is the right main bronchus more prone to aspiration?", opts: ["It is shorter, wider, and more vertical than the left", "It is longer, narrower, and horizontal", "It has no cartilage", "It branches from the esophagus"], ans: 0, fbEn: "The right main bronchus is shorter, wider, and more vertical than the left.", fbAr: "القصبة الرئيسية اليمنى أقصر وأوسع وأكثر عمودية من اليسرى." },
+        { diff: "medium", q: "Which sputum type is classically linked to pulmonary edema?", opts: ["Pink, frothy sputum", "Rust-colored sputum", "Clear mucoid sputum", "Thick green sputum"], ans: 0, fbEn: "Pink, frothy sputum is characteristic of pulmonary edema.", fbAr: "البلغم الوردي الرغوي يميز الوذمة الرئوية." },
+        { diff: "medium", q: "What does increased tactile fremitus over a lung area typically suggest?", opts: ["Lung consolidation (such as pneumonia)", "Pneumothorax", "Pleural effusion", "Emphysema"], ans: 0, fbEn: "Increased tactile fremitus occurs with consolidation (e.g., pneumonia) when airways to the area remain patent.", fbAr: "زيادة الاهتزاز اللمسي تشير غالباً إلى تكثف رئوي (كالالتهاب الرئوي) مع سالكية القصبة." },
+        { diff: "medium", q: "Which percussion sound occurs over COPD or a large pneumothorax?", opts: ["Hyperresonance", "Dullness", "Flatness", "Normal cardiac dullness"], ans: 0, fbEn: "Hyperresonance is heard over hyperinflated lungs (COPD/asthma) or large air collections (pneumothorax).", fbAr: "فرط الرنين يُسمع في حالات فرط انتفاخ الرئة (مثل COPD) أو استرواح الصدر الكبير." },
+        { diff: "medium", q: "Which breath sound is equal in inspiration and expiration and heard at the 1st-2nd ICS anteriorly or interscapularly?", opts: ["Bronchovesicular", "Vesicular", "Bronchial", "Tracheal"], ans: 0, fbEn: "Bronchovesicular sounds have equal inspiratory and expiratory duration and occur near the 1st-2nd ICS or between scapulae.", fbAr: "الأصوات القصبية الحويصلية متساوية في الشهيق والزفير وتُسمع عند المسافة الوربية 1-2 أمامياً أو بين الكتفين." },
+        { diff: "medium", q: "What is egophony?", opts: ["Spoken 'eeeeeee' sounds like 'aaaaaaaaa' over consolidated/compressed lung", "Normal whisper transmission", "Decreased breath sound intensity", "Normal diaphragmatic movement"], ans: 0, fbEn: "Egophony ('E to A' change) is an abnormal voice sound indicating lung consolidation or compression.", fbAr: "تغير صوت 'E' إلى 'A' يُسمى Egophony ويدل على تكثف أو انضغاط نسيج الرئة." },
+        { diff: "medium", q: "Which position helps patients with COPD use accessory muscles to ease dyspnea?", opts: ["Tripod position (leaning forward with arms braced)", "Flat supine", "Left lateral recumbent", "Trendelenburg"], ans: 0, fbEn: "Patients with COPD frequently assume a tripod position leaning forward with arms braced.", fbAr: "يتخذ مرضى COPD غالباً وضعية الحامل الثلاثي بالانحناء للأمام وإسناد الذراعين." },
+        { diff: "medium", q: "What is Tidal Volume (VT)?", opts: ["Volume of air inhaled or exhaled with each normal breath", "Air remaining in lungs after maximal expiration", "Extra air inhaled beyond normal tidal breath", "Total air in lungs at maximal inflation"], ans: 0, fbEn: "Tidal volume (VT) is the volume of air moved in and out with each normal breath.", fbAr: "الحجم المدي (VT) هو حجم الهواء الذي يدخل ويخرج في كل نفس طبيعي." },
+        { diff: "medium", q: "What is the approximate adult respiratory dead space volume mentioned in the lecture?", opts: ["150 mL", "500 mL", "1000 mL", "25 mL"], ans: 0, fbEn: "Respiratory dead space in adults is about 150 mL.", fbAr: "الحيز الميت التنفسي في البالغين يبلغ حوالي 150 مل." },
+        { diff: "medium", q: "What should the nurse monitor after thoracentesis?", opts: ["Pneumothorax, pain, hypotension, pulmonary edema, and sterile dressing", "Keep patient NPO for 24 hours", "Avoid checking vital signs", "Remove dressing after 5 minutes"], ans: 0, fbEn: "After thoracentesis, apply a sterile dressing and monitor for pneumothorax, pain, hypotension, or pulmonary edema.", fbAr: "بعد بزل الصدر، يُوضع ضماد معقم وتُراقب علامات استرواح الصدر والألم وهبوط الضغط والوذمة الرئوية." },
+        { diff: "medium", q: "What is pectus excavatum?", opts: ["Sunken sternum ('funnel breast')", "Forward protrusion of sternum", "Lateral spinal curvature", "Increased AP diameter in COPD"], ans: 0, fbEn: "Pectus excavatum is a sunken sternum (funnel chest).", fbAr: "الصدر القمعي (Pectus excavatum) هو انخفاض أو غور القص للداخل." },
+        { diff: "medium", q: "What is pectus carinatum?", opts: ["Forward protrusion of the sternum ('pigeon breast')", "Sunken sternum", "Absence of ribs 11 and 12", "Normal chest shape"], ans: 0, fbEn: "Pectus carinatum is a forward protrusion of the sternum ('pigeon breast').", fbAr: "الصدر الجؤجؤي (Pectus carinatum) هو بروز عظمة القص للأمام." },
+        { diff: "medium", q: "Which breath sound has expiration longer than inspiration, loud intensity, and high pitch?", opts: ["Bronchial", "Vesicular", "Bronchovesicular", "Crackles"], ans: 0, fbEn: "Bronchial breath sounds are loud, high-pitched, and have expiration longer than inspiration.", fbAr: "الأصوات القصبية عالية الشدة ومرتفعة الطبقة ويكون الزفير فيها أطول من الشهيق." },
+
+        { diff: "hard", q: "How do aging and costal cartilage calcification affect lung volumes?", opts: ["Decreased elasticity and cartilage calcification -> decreased VC and increased RV", "Increased elasticity -> increased VC and decreased RV", "Increased VC and decreased RV", "No effect on residual volume"], ans: 0, fbEn: "Aging causes costal cartilage calcification and reduced elastic recoil, decreasing vital capacity (VC) and increasing residual volume (RV).", fbAr: "يؤدي التقدم بالسن وتكلس الغضاريف الضلعية ونقص المرونة إلى نقص السعة الحيوية (VC) وزيادة الحجم المتبقي (RV)." },
+        { diff: "hard", q: "Where does the lower lung border cross anteriorly at the midclavicular line (MCL)?", opts: ["6th rib", "2nd rib", "4th rib", "12th rib"], ans: 0, fbEn: "Anteriorly, the lower border of the lung crosses the 6th rib at the midclavicular line (MCL).", fbAr: "من الأمام، تعبر الحافة السفلية للرئة الضلع السادس عند الخط منتصف الترقوة (MCL)." },
+        { diff: "hard", q: "Which intercostal space is noted in the lecture for needle insertion in tension pneumothorax?", opts: ["2nd ICS", "8th ICS", "11th ICS", "1st ICS"], ans: 0, fbEn: "The lecture notes 2nd ICS for needle insertion in tension pneumothorax, 4th ICS for chest tube, and T7-T8 ICS for thoracentesis.", fbAr: "تشير المحاضرة إلى المسافة الوربية الثانية (2nd ICS) لإدخال الإبرة في استرواح الصدر الضاغط." },
+        { diff: "hard", q: "Where is tactile fremitus normally more prominent, and where does it disappear?", opts: ["More prominent interscapularly and on right; disappears below diaphragm", "Loudest over stomach; increased in pleural effusion", "Absent over right apex; increased in pneumothorax", "Equal over abdomen and thorax"], ans: 0, fbEn: "Tactile fremitus is more prominent interscapularly and on the right, decreases with effusion/air/COPD, and disappears below the diaphragm.", fbAr: "الاهتزاز اللمسي أوضح بين الكتفين وعلى اليمين، ويقل مع الانصباب أو الهواء أو COPD، ويختفي أسفل الحجاب الحاجز." },
+        { diff: "hard", q: "Which breath sound is heard over the trachea with loud intensity and equal inspiration/expiration?", opts: ["Tracheal", "Vesicular", "Bronchovesicular", "Wheezes"], ans: 0, fbEn: "Tracheal breath sounds are heard over the trachea, very loud, relatively high-pitched, with equal inspiration and expiration.", fbAr: "الأصوات الرغامية تُسمع فوق الرغامى وهي عالية جداً ومتساوية في الشهيق والزفير." },
+        { diff: "hard", q: "How do crackles differ from wheezes?", opts: ["Crackles are brief discontinuous nonmusical sounds; wheezes are continuous musical sounds (>250 ms)", "Crackles are continuous musical sounds; wheezes are brief pops", "Both are always low-pitched snoring sounds", "Wheezes never occur on expiration"], ans: 0, fbEn: "Crackles are discontinuous, brief, nonmusical sounds, whereas wheezes are continuous (>250 ms), musical sounds.", fbAr: "الفرقعات أصوات متقطعة قصيرة غير موسيقية، بينما الأزيز مستمر (>250 مللي ثانية) وموسيقي." },
+        { diff: "hard", q: "Which drugs are avoided before a therapeutic bronchoscopy meant to clear secretions?", opts: ["Topical anesthetics, atropine, and codeine", "Warm saline", "Incentive spirometry", "Deep breathing exercises"], ans: 0, fbEn: "When bronchoscopy is therapeutic to clear secretions, topical anesthetics, atropine, and codeine are avoided.", fbAr: "عندما يكون تنظير القصبات علاجياً لإزالة المفرزات، تُتجنب المخدرات الموضعية والأتروبين والكودين." },
+        { diff: "hard", q: "What does Total Lung Capacity (TLC) equal?", opts: ["VC + RV", "VT + ERV", "IRV - RV", "RV - VT"], ans: 0, fbEn: "Total lung capacity (TLC) equals vital capacity plus residual volume (VC + RV).", fbAr: "السعة الرئوية الكلية (TLC) تساوي السعة الحيوية زائد الحجم المتبقي (VC + RV)." },
+        { diff: "hard", q: "Where are the nurse's thumbs placed when assessing posterior chest expansion?", opts: ["At T9-T10 level pinching a small fold of skin", "Over the suprasternal notch", "On the xiphoid process", "Over the clavicle"], ans: 0, fbEn: "Place hands on the posterolateral chest with thumbs at T9-T10 pinching a small skin fold to observe symmetric expansion.", fbAr: "تُوضع اليدان خلفياً وجانبياً مع إبهامين عند T9-T10 لملاحظة تباعدهما بتماثل أثناء الشهيق العميق." },
+        { diff: "hard", q: "Which cough timing is classically associated with chronic bronchial inflammation in smokers?", opts: ["Early morning", "Only after meals", "Only during exercise", "Only when standing"], ans: 0, fbEn: "Early morning cough is classic for chronic bronchial inflammation in smokers.", fbAr: "سعال الصباح الباكر يرتبط تقليدياً بالتهاب القصبات المزمن لدى المدخنين." },
+        { diff: "hard", q: "In the 5 A's tobacco cessation model, what does 'Assist' include?", opts: ["Setting a stop date and providing educational self-help materials", "Asking about tobacco use", "Advising cessation strongly", "Arranging follow-up visits"], ans: 0, fbEn: "In the 5 A's model, Assist involves setting a stop date and giving educational self-help materials.", fbAr: "في نموذج الـ 5 A's للإقلاع عن التدخين، يشمل Assist تحديد موعد التوقف وتقديم مواد المساعدة الذاتية." },
+        { diff: "hard", q: "Where does the lower lung border cross at the midaxillary line (MAL)?", opts: ["8th rib", "2nd rib", "4th rib", "12th rib"], ans: 0, fbEn: "The lung border crosses the 6th rib at MCL and the 8th rib at the midaxillary line (MAL).", fbAr: "تعبر حافة الرئة الضلع الثامن عند الخط الإبطي الأوسط (MAL)." }
+      ],
+
+      CARDIAC: [
+        { diff: "easy", q: "Which structure is the natural pacemaker of the heart (60-100/min)?", opts: ["SA node (Sinus node)", "AV node", "Bundle of His", "Purkinje fibers"], ans: 0, fbEn: "The SA node in the right atrium is the normal cardiac pacemaker with a rate of 60-100/min.", fbAr: "العقدة الجيبية الأذينية (SA node) في الأذين الأيمن هي ناظمة القلب الطبيعية بمعدل 60-100/دقيقة." },
+        { diff: "easy", q: "Closure of which valves produces the S1 ('Lub') heart sound?", opts: ["AV valves (mitral and tricuspid)", "Semilunar valves (aortic and pulmonic)", "Aortic valve only", "Pulmonic valve only"], ans: 0, fbEn: "S1 ('Lub') is caused by closure of the AV valves (mitral and tricuspid) at the start of systole.", fbAr: "الصوت الأول S1 ('Lub') ينتج عن انغلاق الصمامين الأذينيين البطينيين (المترالي وثلاثي الشرف)." },
+        { diff: "easy", q: "Closure of which valves produces the S2 ('Dub') heart sound?", opts: ["Semilunar valves (aortic and pulmonic)", "Mitral and tricuspid valves", "Tricuspid valve only", "Mitral valve only"], ans: 0, fbEn: "S2 ('Dub') results from closure of the semilunar valves (aortic and pulmonic).", fbAr: "الصوت الثاني S2 ('Dub') ينتج عن انغلاق الصمامين الهلاليين (الأبهري والرئوي)." },
+        { diff: "easy", q: "Where is the mitral (apical) auscultation site?", opts: ["5th left intercostal space at the midclavicular line (MCL)", "2nd right intercostal space", "2nd left intercostal space", "Suprasternal notch"], ans: 0, fbEn: "The mitral (apical) area is at the 5th left intercostal space near the midclavicular line.", fbAr: "بؤرة الصمام المترالي تقع في المسافة الوربية الخامسة اليسرى عند الخط منتصف الترقوة (MCL)." },
+        { diff: "easy", q: "Where is the aortic valve auscultation site?", opts: ["2nd right intercostal space", "2nd left intercostal space", "5th left MCL", "Epigastric area"], ans: 0, fbEn: "The aortic area is at the 2nd right intercostal space.", fbAr: "بؤرة الصمام الأبهري تقع في المسافة الوربية الثانية اليمنى." },
+        { diff: "easy", q: "What does the P wave on an ECG represent?", opts: ["Atrial depolarization", "Ventricular depolarization", "Ventricular repolarization", "Pacemaker spike"], ans: 0, fbEn: "The P wave represents atrial depolarization.", fbAr: "موجة P في تخطيط القلب تمثل إزالة استقطاب الأذينين." },
+        { diff: "easy", q: "What does the QRS complex on an ECG represent?", opts: ["Ventricular depolarization", "Atrial depolarization", "Ventricular repolarization", "Atrial relaxation"], ans: 0, fbEn: "The QRS complex represents ventricular depolarization.", fbAr: "مركب QRS في تخطيط القلب يمثل إزالة استقطاب البطينين." },
+        { diff: "easy", q: "What does the T wave on an ECG represent?", opts: ["Ventricular repolarization", "Atrial depolarization", "Ventricular depolarization", "AV conduction"], ans: 0, fbEn: "The T wave represents ventricular repolarization.", fbAr: "موجة T في تخطيط القلب تمثل إعادة استقطاب البطينين." },
+        { diff: "easy", q: "What is the formula for Cardiac Output (CO)?", opts: ["CO = Heart Rate (HR) x Stroke Volume (SV)", "CO = BP x HR", "CO = SV / BP", "CO = HR + SV"], ans: 0, fbEn: "Cardiac output is the volume of blood ejected per minute: CO = HR x SV.", fbAr: "النتاج القلبي يساوي معدل ضربات القلب مضروباً في حجم الضربة: CO = HR × SV." },
+        { diff: "easy", q: "Which part of the stethoscope is pressed firmly to hear high-pitched sounds like S1, S2, and friction rubs?", opts: ["Diaphragm", "Bell", "Earpiece tubing alone", "None"], ans: 0, fbEn: "The diaphragm is pressed firmly for high-pitched sounds (S1, S2, murmurs of regurgitation, friction rubs); the bell is held lightly for low-pitched sounds (S3, S4, mitral stenosis).", fbAr: "الحجاب السماعي يُضغط به بثبات للأصوات عالية الطبقة كـ S1 وS2، بينما الجرس يُوضع بلطف للأصوات منخفضة الطبقة كـ S3 وS4." },
+        { diff: "easy", q: "What is paroxysmal nocturnal dyspnea (PND)?", opts: ["Sudden shortness of breath waking the patient 1-2 hours after going to bed", "Mild breathlessness only during meals", "Pain in the calf relieved by walking", "Normal breathing at rest"], ans: 0, fbEn: "PND is episodic dyspnea that awakens the patient 1-2 hours after going to sleep.", fbAr: "ضيق التنفس الليلي الانتيابي (PND) يوقظ المريض فجأة بعد 1-2 ساعة من النوم." },
+        { diff: "easy", q: "How long should a patient rest quietly before blood pressure measurement?", opts: ["5 minutes", "10 seconds", "30 seconds", "1 hour"], ans: 0, fbEn: "Seat/rest the patient for 5 minutes with an appropriate cuff size before measuring BP.", fbAr: "يُجلس المريض ويرتاح 5 دقائق مع اختيار حجم الكفة المناسب قبل قياس ضغط الدم." },
+        { diff: "easy", q: "Where is the pulmonic valve auscultation site?", opts: ["2nd left intercostal space", "2nd right intercostal space", "5th right MCL", "Suprasternal notch"], ans: 0, fbEn: "The pulmonic area is at the 2nd left intercostal space.", fbAr: "بؤرة الصمام الرئوي تقع في المسافة الوربية الثانية اليسرى." },
+        { diff: "easy", q: "Where is the tricuspid valve auscultation site?", opts: ["Lower left sternal border", "2nd right ICS", "Apex of right shoulder", "Posterior T12"], ans: 0, fbEn: "The tricuspid area is at the lower left sternal border.", fbAr: "بؤرة الصمام ثلاثي الشرف تقع عند الحافة القصية اليسرى السفلية." },
+
+        { diff: "medium", q: "How far above the right atrium is the sternal angle regardless of body position?", opts: ["5 cm", "1 cm", "10 cm", "20 cm"], ans: 0, fbEn: "The sternal angle is 5 cm above the right atrium regardless of position; normal JVP is <= 4 cm above sternal angle (<= 9 cm above right atrium).", fbAr: "تقع زاوية القص على بُعد 5 سم فوق الأذين الأيمن بغض النظر عن الوضعية، وJVP الطبيعي <= 4 سم فوق زاوية القص." },
+        { diff: "medium", q: "Which elevation angle is highlighted for JVP assessment in the lecture?", opts: ["45 to 60 degrees", "0 degrees flat only", "90 degrees standing only", "20 degrees head-down"], ans: 0, fbEn: "JVP is typically inspected at 45-60 degrees elevation (adjusted as needed if elevated or low).", fbAr: "يُفحص الضغط الوداجي (JVP) عادةً بزاوية 45 إلى 60 درجة." },
+        { diff: "medium", q: "Which precaution is essential when assessing carotid arteries?", opts: ["Avoid pressing the carotid sinus and never palpate both carotids simultaneously", "Palpate both carotids together for comparison", "Massage carotid sinus firmly", "Assess only while straining"], ans: 0, fbEn: "Never press both carotids simultaneously (risk of reduced cerebral blood flow/syncope) and avoid pressing the carotid sinus.", fbAr: "يُمنع ضغط السباتيين معاً أو الضغط على الجيب السباتي لتجنب نقص التروية الدماغية أو هبوط النبض والضغط." },
+        { diff: "medium", q: "What is the difference between a thrill and a bruit?", opts: ["Thrill is a palpable vibration; bruit is a whooshing vascular sound heard with the stethoscope", "Thrill is heard with a stethoscope; bruit is felt with fingertips", "Both are normal S2 splits", "Thrill occurs only in arteries"], ans: 0, fbEn: "A thrill is a palpable vibration ('purring cat'), whereas a bruit is a blowing/whooshing sound heard with the diaphragm.", fbAr: "الارتعاش (Thrill) اهتزاز يُحس باللمس، بينما النفخة الوعائية (Bruit) صوت حفيف يُسمع بالسماعة." },
+        { diff: "medium", q: "When does S3 occur, and when can it be normal?", opts: ["Early diastole after S2; may be normal up to age 40, pathological in older adults", "Late diastole before S1; always normal at age 70", "Mid-systole only; normal in all ages", "Before P wave"], ans: 0, fbEn: "S3 occurs in early diastole after S2 and may be normal up to age 40, but pathological in older adults (e.g., heart failure).", fbAr: "الصوت الثالث S3 يحدث في بداية الانبساط بعد S2 وقد يكون طبيعياً حتى سن 40، ولكنه مرضي في كبار السن." },
+        { diff: "medium", q: "When does S4 occur, and what does it reflect?", opts: ["Late diastole right before S1; reflects decreased ventricular compliance", "Early systole after S1; reflects normal valves", "During atrial repolarization", "Only during inspiration"], ans: 0, fbEn: "S4 occurs in late diastole just before S1 and reflects decreased ventricular compliance.", fbAr: "الصوت الرابع S4 يحدث في نهاية الانبساط قبل S1 مباشرة ويعكس انخفاض مطاوعة البطين." },
+        { diff: "medium", q: "What is the normal location, size, and feel of the apical impulse (PMI)?", opts: ["4th or 5th left ICS at MCL, ~1 x 2 cm, short gentle tap", "2nd right ICS, 5 cm, sustained heave", "Subxiphoid, 4 cm, bounding", "7th right ICS, continuous thrill"], ans: 0, fbEn: "The normal apical impulse is at the 4th or 5th left ICS at MCL, ~1 x 2 cm, and feels like a short, gentle tap.", fbAr: "النبضة القمية الطبيعية تقع في المسافة الوربية اليسرى 4 أو 5 عند MCL بحجم ~1×2 سم ونقرة خفيفة قصيرة." },
+        { diff: "medium", q: "How long is the NPO period before coronary angiography?", opts: ["6 to 8 hours", "1 hour", "18 hours", "No NPO needed"], ans: 0, fbEn: "Keep the patient NPO for 6 to 8 hours before coronary angiography, obtain consent, and check allergies.", fbAr: "يُصوم المريض 6 إلى 8 ساعات قبل تصوير الأوعية الإكليلية مع أخذ الموافقة والتحقق من الحساسية." },
+        { diff: "medium", q: "What post-procedure care is required after femoral cardiac catheterization/angiography?", opts: ["Bed rest up to 12 hrs, keep pressure dressing intact, avoid hip bending 12-24 hrs, check site & pulses", "Ambulate immediately after 5 minutes", "Remove pressure dressing after 30 minutes", "Flex hip to 90 degrees repeatedly"], ans: 0, fbEn: "Maintain bed rest (up to 12 hrs), avoid bending the hip for 12-24 hrs, keep pressure dressing intact, and monitor site and pulses.", fbAr: "الراحة في السرير حتى 12 ساعة، وتجنب ثني الورك 12-24 ساعة، والإبقاء على الضماد الضاغط ومراقبة النبض والموضع." },
+        { diff: "medium", q: "Which medication is commonly withheld 24-48 hours before Electrophysiological Studies (EPS)?", opts: ["Beta-blockers", "Oxygen", "Normal saline", "Acetaminophen"], ans: 0, fbEn: "Before EPS, beta-blockers are typically stopped 24-48 hours prior as ordered, with 6-8 hours NPO.", fbAr: "قبل دراسة الفيزيولوجيا الكهربية للقلب، تُوقف حاصرات بيتا عادةً قبل 24-48 ساعة حسب التعليمات." },
+        { diff: "medium", q: "What is the target LDL level for a patient with Coronary Heart Disease (CHD)?", opts: ["< 100 mg/dL", "< 160 mg/dL", "< 220 mg/dL", "140 - 170 mg/dL"], ans: 0, fbEn: "In patients with CHD, the desired LDL goal is < 100 mg/dL.", fbAr: "الهدف المطلوب للكوليسترول الضار (LDL) لمرضى أمراض الشرايين التاجية هو أقل من 100 ملغ/ديسيلتر." },
+        { diff: "medium", q: "How does the lecture define overweight and obesity using BMI?", opts: ["Overweight BMI > 25; Obese BMI > 30", "Overweight BMI > 18; Obese BMI > 22", "Overweight BMI > 35; Obese BMI > 40", "Overweight BMI < 21"], ans: 0, fbEn: "Overweight is defined as BMI > 25 and obesity as BMI > 30.", fbAr: "تُعرّف زيادة الوزن بمؤشر كتلة الجسم (BMI) أكبر من 25 والسمنة بأكبر من 30." },
+        { diff: "medium", q: "Which valve separates the left atrium from the left ventricle?", opts: ["Mitral (bicuspid) valve", "Tricuspid valve", "Pulmonic valve", "Aortic semilunar valve"], ans: 0, fbEn: "The mitral (bicuspid) valve lies between the left atrium and left ventricle.", fbAr: "الصمام المترالي (ثنائي الشرف) يفصل بين الأذين الأيسر والبطين الأيسر." },
+        { diff: "medium", q: "Which valve separates the right atrium from the right ventricle?", opts: ["Tricuspid valve", "Mitral valve", "Aortic valve", "Pulmonic valve"], ans: 0, fbEn: "The tricuspid valve lies between the right atrium and right ventricle.", fbAr: "الصمام ثلاثي الشرف يفصل بين الأذين الأيمن والبطين الأيمن." },
+
+        { diff: "hard", q: "What distinguishes an internal jugular pulse from a carotid artery pulse?", opts: ["Jugular is undulant, drops on inspiration, and disappears with light pressure; carotid is brisk, localized, and palpable", "Jugular is brisk and unaffected by respiration or elevation", "Carotid disappears when sitting upright", "Jugular is always firm and non-compressible"], ans: 0, fbEn: "Internal jugular pulsations are undulant, descend with inspiration, drop when elevated, and are obliterated by light pressure; carotid is brisk and palpable.", fbAr: "النبض الوداجي الداخلي متموج وينخفض مع الشهيق ويختفي بضغط خفيف، بينما النبض السباتي واضح وموضعي ومحسوس." },
+        { diff: "hard", q: "How high above pulse disappearance should the BP cuff be inflated?", opts: ["About 30 mm Hg above", "About 5 mm Hg above", "Exactly 100 mm Hg regardless", "About 90 mm Hg above"], ans: 0, fbEn: "Inflate the cuff about 30 mm Hg above the pressure at which the pulse disappears.", fbAr: "يُنفخ سوار الضغط بحوالي 30 ملم زئبقي فوق الضغط الذي يختفي عنده النبض." },
+        { diff: "hard", q: "What does the PR interval on an ECG measure?", opts: ["Time from onset of atrial depolarization (P) to onset of ventricular depolarization (QRS)", "Ventricular repolarization duration", "Time between two T waves", "Total duration of S2"], ans: 0, fbEn: "The PR interval measures the time from the start of atrial depolarization (P wave) to the start of ventricular depolarization (QRS).", fbAr: "فترة PR تقيس الزمن من بداية إزالة استقطاب الأذينين (موجة P) إلى بداية إزالة استقطاب البطينين (مركب QRS)." },
+        { diff: "hard", q: "What limitation of an ECG is highlighted in the lecture?", opts: ["Shows electrical activity/arrhythmias/injury, but does not directly show structural or perfusion disorders", "Cannot detect arrhythmias", "Requires 90 minutes inside an MRI bore", "Uses radioactive contrast"], ans: 0, fbEn: "An ECG evaluates electrical activity, arrhythmias, and muscle damage, but does not directly show structural or perfusion disorders.", fbAr: "تخطيط القلب يوضح النشاط الكهربائي واضطرابات النظم وتضرر العضلة، لكنه لا يظهر مباشرة الاضطرابات التركيبية أو التروية." },
+        { diff: "hard", q: "In the Bruce exercise stress test protocol, how often do speed and grade change?", opts: ["Every 3 minutes until reaching target HR (80-90% of max predicted HR)", "Every 20 minutes", "Only once at minute 1", "Every 15 seconds"], ans: 0, fbEn: "In the Bruce protocol, treadmill speed and grade increase every 3 minutes toward 80-90% of maximum predicted heart rate.", fbAr: "في بروتوكول بروس لاختبار الجهد، تزداد السرعة والميل كل 3 دقائق حتى بلوغ 80-90% من النبض الأقصى المتوقع." },
+        { diff: "hard", q: "What preparation and safety check apply to cardiac MRI?", opts: ["NPO >= 4 hrs, explain 60-90 min stay, and screen for contraindicated implanted metal devices", "Stop beta-blockers 48 hrs before treadmill walk", "No need to check pacemakers or metal clips", "NPO 12 hrs with 12 hrs bed rest after"], ans: 0, fbEn: "Cardiac MRI requires NPO >= 4 hrs, explaining the 60-90 minute scan, and checking for metal implants (pacemakers, metal valves, wires).", fbAr: "يتطلب رنين القلب صياماً 4 ساعات على الأقل، وشرح بقاء المريض 60-90 دقيقة، وفحص وجود أجهزة أو أجزاء معدنية مزروعة." },
+        { diff: "hard", q: "Where should the nurse palpate the right ventricle when AP chest diameter is increased?", opts: ["Epigastric or subxiphoid area pressing upward toward the left shoulder", "5th left MCL only", "Right 2nd ICS with bell", "Over the carotid artery"], ans: 0, fbEn: "When AP diameter is increased, palpate the right ventricle in the epigastric/subxiphoid area pressing upward toward the left shoulder.", fbAr: "عند زيادة القطر الأمامي الخلفي للصدر، يُجس البطين الأيمن في المنطقة الشرسوفية/تحت الرهابية بالضغط للأعلى نحو الكتف الأيسر." },
+        { diff: "hard", q: "Which finding is an indication to stop an exercise stress test?", opts: ["Target HR reached, chest pain, severe fatigue, drop in BP/pulse, serious dysrhythmias, or ST changes", "Normal BP and mild warmth after 2 minutes", "Before reaching 50% HR with no symptoms", "Only after 3 hours"], ans: 0, fbEn: "Stop stress testing when target HR is achieved or if chest pain, severe fatigue, drop in BP/HR, serious dysrhythmias, or ST changes occur.", fbAr: "يُوقف اختبار الجهد عند بلوغ النبض المستهدف أو ظهور ألم صدري، تعب شديد، هبوط الضغط/النبض، اضطرابات نظم خطيرة، أو تغيرات ST." },
+        { diff: "hard", q: "What is the difference between preload and afterload?", opts: ["Preload is load stretching muscle at end-diastole; afterload is resistance ventricle contracts against", "Preload is afterload; afterload is preload", "Both equal heart rate", "Afterload occurs only during atrial filling"], ans: 0, fbEn: "Preload is the load stretching cardiac muscle prior to contraction; afterload is the vascular resistance the ventricle contracts against.", fbAr: "التحميل القبلي (Preload) هو الحمل الممدد للعضلة قبل الانقباض، والتحميل البعدي (Afterload) هو المقاومة التي يضخ ضدها البطين." },
+        { diff: "hard", q: "What should patients avoid during 24-48 hour Holter monitoring?", opts: ["Showering, swimming, or excessive sweating that could loosen electrodes", "Normal daily activities", "Sitting in a chair", "Talking"], ans: 0, fbEn: "During Holter monitoring, patients continue usual daily activities but avoid showering, swimming, or excessive sweating.", fbAr: "أثناء جهاز هولتر، يمارس المريض أنشطته العادية مع تجنب الاستحمام أو السباحة أو التعرق المفرط." },
+        { diff: "hard", q: "Which echocardiographic modality shows blood flow direction and velocity?", opts: ["Doppler and color flow imaging", "Standard 12-lead ECG", "Holter monitor", "Chest X-ray"], ans: 0, fbEn: "Doppler and color flow imaging display the direction and velocity of blood flow.", fbAr: "تصوير دوبلر والتدفق اللوني يُظهر اتجاه وسرعة جريان الدم." },
+        { diff: "hard", q: "Which complication can follow coronary angiography due to contrast media or catheterization?", opts: ["Hypotension (from contrast diuretic effect), ventricular fibrillation, tachycardia, or CVA", "Hyperglycemia only", "Increased visual acuity", "Bradycardia from cold gel"], ans: 0, fbEn: "Possible complications after coronary angiography include ventricular fibrillation, tachycardia, CVA, and hypotension (from contrast diuretic effect).", fbAr: "من مضاعفات ما بعد تصوير الأوعية الإكليلية: هبوط الضغط (بسبب التأثير المدر للبول للصبغة)، الرجفان البطيني، تسرع القلب، أو السكتة الدماغية." }
+      ],
+
+      EYES: [
+        { diff: "easy", q: "Which cranial nerves control extraocular eye movements?", opts: ["CN III (Oculomotor), CN IV (Trochlear), and CN VI (Abducens)", "CN I, CN II, and CN III", "CN V, CN VII, and CN IX", "CN VIII, CN X, and CN XII"], ans: 0, fbEn: "Extraocular muscles are innervated by cranial nerves III, IV, and VI.", fbAr: "عضلات العين الخارجية تغذيها الأعصاب القحفية الثالث والرابع والسادس." },
+        { diff: "easy", q: "What is the normal pupillary response to light?", opts: ["Direct and consensual constriction", "Dilatation of both pupils", "No response to light", "Irregular constriction"], ans: 0, fbEn: "Normal pupillary light response is direct constriction of the illuminated pupil and consensual constriction of the other.", fbAr: "الاستجابة الطبيعية للحدقة للضوء هي تقبض مباشر في العين المضاءة وتقبض متوافق في العين الأخرى." },
+        { diff: "easy", q: "Which chart is standard for testing distant visual acuity?", opts: ["Snellen chart", "Ishihara plates", "Amsler grid", "Gonioscope"], ans: 0, fbEn: "The Snellen chart assesses distant visual acuity.", fbAr: "لوحة سنيلين (Snellen chart) تُستخدم لقياس حدة الإبصار عن بُعد." },
+        { diff: "easy", q: "What does a visual acuity of 20/40 indicate?", opts: ["Patient sees at 20 feet what a normal eye sees at 40 feet", "Patient sees at 40 feet what a normal eye sees at 20 feet", "40% blindness", "20/20 normal vision"], ans: 0, fbEn: "20/40 vision means the patient reads at 20 feet a line that a person with normal vision reads at 40 feet.", fbAr: "الرؤية 20/40 تعني أن الشخص يرى من 20 قدماً ما يراه الشخص الطبيعي من 40 قدماً." },
+        { diff: "easy", q: "What does PERRLA stand for?", opts: ["Pupils Equal, Round, Reactive to Light and Accommodation", "Pupils Enlarged, Red, Reactive to Light Always", "Pupils Equal, Right-sided, Lateral Accommodation", "Pupils Elliptical, Rigid, Light-sensitive"], ans: 0, fbEn: "PERRLA stands for Pupils Equal, Round, Reactive to Light and Accommodation.", fbAr: "اختصار PERRLA يعني حدقات متساوية، مستديرة، مستجيبة للضوء والتكيف." },
+        { diff: "easy", q: "Which cranial nerve transmits visual impulses from the retina?", opts: ["Optic nerve (CN II)", "Oculomotor nerve (CN III)", "Facial nerve (CN VII)", "Trigeminal nerve (CN V)"], ans: 0, fbEn: "The optic nerve (CN II) carries visual sensory impulses from the retina.", fbAr: "العصب البصري (CN II) ينقل الإشارات البصرية من الشبكية." },
+        { diff: "easy", q: "Which cranial nerve innervates most extraocular muscles and eyelid elevation?", opts: ["Oculomotor nerve (CN III)", "Abducens nerve (CN VI)", "Trochlear nerve (CN IV)", "Optic nerve (CN II)"], ans: 0, fbEn: "CN III (oculomotor) innervates extraocular muscles and eyelid elevation.", fbAr: "العصب المحرك للعين (CN III) يغذي معظم عضلات العين الخارجية ورفع الجفن." },
+        { diff: "easy", q: "Which cranial nerve innervates the lateral rectus muscle?", opts: ["Abducens nerve (CN VI)", "Trochlear nerve (CN IV)", "Oculomotor nerve (CN III)", "Optic nerve (CN II)"], ans: 0, fbEn: "The abducens nerve (CN VI) innervates the lateral rectus muscle.", fbAr: "العصب المبعد (CN VI) يغذي العضلة المستقيمة الوحشية." },
+        { diff: "easy", q: "Which cranial nerve innervates the superior oblique muscle?", opts: ["Trochlear nerve (CN IV)", "Abducens nerve (CN VI)", "Optic nerve (CN II)", "Facial nerve (CN VII)"], ans: 0, fbEn: "The trochlear nerve (CN IV) innervates the superior oblique muscle.", fbAr: "العصب البكري (CN IV) يغذي العضلة المائلة العلوية." },
+        { diff: "easy", q: "What is presbyopia?", opts: ["Age-related decrease in lens elasticity/accommodation for near vision", "Clouding of the lens", "Increased intraocular pressure", "Inflammation of the conjunctiva"], ans: 0, fbEn: "Presbyopia is age-related decreased lens elasticity/accommodation affecting near focus.", fbAr: "قصور البصر الشيخوخي (Presbyopia) هو نقص مرونة العدسة وتكيفها للقرب مع التقدم بالعمر." },
+        { diff: "easy", q: "What is a cataract?", opts: ["Opacity or clouding of the lens", "Increased intraocular pressure", "Retinal detachment", "Outward turning of eyelid"], ans: 0, fbEn: "A cataract is opacity or clouding of the crystalline lens.", fbAr: "الساد (Cataract) هو عتامة أو غباشة في عدسة العين." },
+        { diff: "easy", q: "What is strabismus?", opts: ["Misalignment or deviation of the visual axes of the eyes", "Drooping of the upper lid", "Excessive tearing", "Yellowing of sclera"], ans: 0, fbEn: "Strabismus is misalignment of the visual axes of the eyes.", fbAr: "الحول (Strabismus) هو انحراف أو عدم توازن محاور العينين." },
+        { diff: "easy", q: "What is ptosis?", opts: ["Drooping of the upper eyelid", "Inward turning of the lid", "Outward turning of the lid", "Redness of the sclera"], ans: 0, fbEn: "Ptosis is drooping of the upper eyelid.", fbAr: "الإطراق (Ptosis) هو تدلي الجفن العلوي." },
+        { diff: "easy", q: "Which gland produces tears?", opts: ["Lacrimal gland", "Thyroid gland", "Parotid gland", "Pituitary gland"], ans: 0, fbEn: "The lacrimal gland produces tears.", fbAr: "الغدة الدمعية تفرز الدموع." },
+
+        { diff: "medium", q: "How do ectropion and entropion differ?", opts: ["Ectropion is outward turning of eyelid; entropion is inward turning of eyelid", "Ectropion is inward turning; entropion is outward turning", "Both mean drooping of upper lid", "Both are optic disc findings"], ans: 0, fbEn: "Ectropion is eversion (outward turning) of the eyelid margin; entropion is inversion (inward turning) toward the eye.", fbAr: "الشتر الخارجي (Ectropion) انقلاب الجفن للخارج، والشتر الداخلي (Entropion) انقلاب الجفن للداخل." },
+        { diff: "medium", q: "How do hordeolum (stye) and chalazion differ?", opts: ["Hordeolum is an acute painful lid gland/follicle infection; chalazion is usually a chronic painless meibomian gland nodule", "Hordeolum is painless and chronic; chalazion is acute and purulent", "Both are retinal detachments", "Chalazion always causes vision loss"], ans: 0, fbEn: "A hordeolum (stye) is an acute tender infection of a lid gland/follicle, whereas a chalazion is typically a chronic non-tender meibomian gland granuloma.", fbAr: "الجنجل/الشحاذ التهاب حاد مؤلم في غدة/جريب الجفن، بينما البردة كتلة مزمنة غير مؤلمة غالباً في غدة ميبوميوس." },
+        { diff: "medium", q: "What is the normal cup-to-disc ratio on ophthalmoscopic examination?", opts: ["<= 0.5 (typically around 1/3)", "> 0.9 in normal eyes", "Equal to 1.0", "Absent disc"], ans: 0, fbEn: "The normal physiologic cup-to-disc ratio is generally <= 0.5 (often around 1/3).", fbAr: "النسبة الطبيعية للقعر إلى القرص البصري عادةً <= 0.5 (وحوالي الثلث)." },
+        { diff: "medium", q: "Which ocular disorder involves elevated intraocular pressure and optic nerve damage?", opts: ["Glaucoma", "Pinguecula", "Xanthelasma", "Arcus senilis"], ans: 0, fbEn: "Glaucoma is associated with increased intraocular pressure and optic nerve damage.", fbAr: "الغلوكوما ترتبط بارتفاع ضغط العين وتضرر العصب البصري." },
+        { diff: "medium", q: "How is accommodation tested?", opts: ["Have patient focus on a far object then a near object and observe convergence and pupillary constriction", "Shine bright light in dark room only", "Press gently on closed eyelid", "Use Ishihara plates"], ans: 0, fbEn: "Test accommodation by having the patient focus on a distant object and then a near object while observing convergence and pupillary constriction.", fbAr: "يُختبر التكيف بطلب تركيز النظر على جسم بعيد ثم قريب وملاحظة تقارب العينين وتقبض الحدقتين." },
+        { diff: "medium", q: "What does the corneal light reflex assess?", opts: ["Symmetry of light reflection on corneas and ocular alignment", "Intraocular pressure", "Color vision", "Retinal vein caliber"], ans: 0, fbEn: "Shining a light straight into the eyes assesses corneal light reflex symmetry and eye alignment.", fbAr: "تسليط الضوء مباشرة على العينين يقيم تناظر انعكاس الضوء على القرنيتين وتوازي العينين." },
+        { diff: "medium", q: "What is arcus senilis?", opts: ["Gray-white ring or arc around the cornea common in older adults", "Yellow plaque on eyelid", "Tearing obstruction", "Retinal hemorrhage"], ans: 0, fbEn: "Arcus senilis is a gray-white ring or arc around the corneal limbus common with aging.", fbAr: "القوس الشيخوخي حلقة أو قوس رمادي-أبيض حول حافة القرنية يشيع مع التقدم بالعمر." },
+        { diff: "medium", q: "Which test screens for color vision deficiency?", opts: ["Ishihara color plates", "Snellen chart", "Confrontation test", "Tonometry"], ans: 0, fbEn: "Ishihara plates screen for color vision deficiency.", fbAr: "لوحات إيشيهارا تُستخدم لفحص اضطرابات تمييز الألوان." },
+        { diff: "medium", q: "Which bedside test screens peripheral visual fields?", opts: ["Confrontation test", "Ishihara plates", "Fluorescein stain", "Keratometry"], ans: 0, fbEn: "The confrontation visual field test compares the patient's peripheral vision with the examiner's.", fbAr: "اختبار المواجهة يقارن مجال الرؤية المحيطي للمريض بمجال الفاحص." },
+        { diff: "medium", q: "Which hand and eye does the nurse use to examine the patient's right eye with an ophthalmoscope?", opts: ["Right hand and right eye", "Left hand and left eye", "Right hand and left eye", "Left hand and right eye"], ans: 0, fbEn: "Examine the patient's right eye using your right hand and right eye (and left hand/left eye for the left eye).", fbAr: "يُفحص عين المريض اليمنى باستخدام اليد اليمنى والعين اليمنى (واليسرى لليسار)." },
+        { diff: "medium", q: "What is the red reflex?", opts: ["Reddish-orange glow transmitted through the pupil from the retina", "White opacity in the lens", "Pupillary constriction to light", "Eversion of lower lid"], ans: 0, fbEn: "The red reflex is a normal reddish-orange reflection seen through the pupil when light illuminates the retina.", fbAr: "المنعكس الأحمر توهج أحمر-برتقالي طبيعي يُرى عبر الحدقة عند إنارة الشبكية." },
+        { diff: "medium", q: "What is xanthelasma?", opts: ["Soft yellow plaques on the eyelids near the inner canthus", "Clouding of the vitreous", "Swelling of the optic disc", "Inward eyelash growth"], ans: 0, fbEn: "Xanthelasma are slightly raised yellowish plaques on the eyelids.", fbAr: "الزانثلازما (Xanthelasma) لويحات صفراء بارزة قليلاً على الجفون." },
+        { diff: "medium", q: "What is a pinguecula?", opts: ["Harmless yellowish triangular nodule on the bulbar conjunctiva", "Acute bacterial corneal ulcer", "Retinal detachment", "Pupillary dilation"], ans: 0, fbEn: "A pinguecula is a yellowish nodule on the conjunctiva near the cornea.", fbAr: "الظفرة الدهنية / البينغويكولا (Pinguecula) عقيدة صفراء على الملتحمة قرب القرنية." },
+        { diff: "medium", q: "Which structure controls the amount of light entering the eye by changing pupil size?", opts: ["Iris", "Sclera", "Optic chiasm", "Lacrimal sac"], ans: 0, fbEn: "The iris regulates pupil size to control the amount of light entering the eye.", fbAr: "القزحية تنظم حجم الحدقة للتحكم بكمية الضوء الداخلة إلى العين." },
+
+        { diff: "hard", q: "Which cranial nerve palsy causes ptosis, mydriasis (dilated pupil), and impaired inward/upward/downward gaze?", opts: ["Oculomotor nerve (CN III)", "Trochlear nerve (CN IV)", "Abducens nerve (CN VI)", "Optic nerve (CN II)"], ans: 0, fbEn: "CN III palsy causes ptosis, pupil dilation, and impaired adduction, supraduction, and infraduction.", fbAr: "إصابة العصب المحرك للعين (CN III) تسبب إطراق الجفن وتوسع الحدقة وصعوبة حركة العين للداخل وللأعلى وللأسفل." },
+        { diff: "hard", q: "What is papilledema on fundoscopic examination?", opts: ["Swelling/blurring of optic disc margins due to increased intracranial pressure", "Sharp yellow disc margin with normal cup", "Normal foveal reflection", "Clear aqueous humor"], ans: 0, fbEn: "Papilledema is swelling of the optic disc with blurred margins associated with increased intracranial pressure.", fbAr: "وذمة الحليمة البصرية هي تورم القرص البصري وضبابية حوافه نتيجة ارتفاع الضغط داخل القحف." },
+        { diff: "hard", q: "What does arteriovenous (AV) nicking indicate on retinal examination?", opts: ["Hardened arteriole compressing/indenting an underlying vein at a crossing", "Normal venous pulsation", "Tear duct patency", "Normal lens clarity"], ans: 0, fbEn: "AV nicking occurs when a thickened/sclerotic arteriole indents a vein where they cross.", fbAr: "تضيق التقاطع الشرياني الوريدي (AV nicking) يحدث عندما يضغط شريين متصلب على وريد متقاطع معه." },
+        { diff: "hard", q: "What does a visual acuity of 20/200 indicate?", opts: ["Patient sees at 20 feet what normal vision sees at 200 feet", "Patient sees at 200 feet what normal vision sees at 20 feet", "Normal visual acuity", "Color blindness only"], ans: 0, fbEn: "20/200 means the patient sees at 20 feet what a normal eye sees at 200 feet.", fbAr: "الرؤية 20/200 تعني أن الشخص يرى من 20 قدماً ما يراه الشخص الطبيعي من 200 قدم." },
+        { diff: "hard", q: "What is the normal tear drainage pathway into the nose?", opts: ["Puncta -> Canaliculi -> Lacrimal sac -> Nasolacrimal duct", "Lacrimal gland -> Optic nerve -> Vitreous -> Iris", "Nasolacrimal duct -> Lacrimal sac -> Puncta", "Cornea -> Lens -> Retina -> Puncta"], ans: 0, fbEn: "Tears drain through the puncta into canaliculi, then the lacrimal sac, and through the nasolacrimal duct into the nose.", fbAr: "تُصرّف الدموع عبر النقاط الدمعية إلى القنيات ثم الكيس الدمعي فالقناة الأنفية الدمعية إلى الأنف." },
+        { diff: "hard", q: "Which ocular finding requires prompt medical evaluation?", opts: ["Sudden vision loss, severe eye pain, fixed/dilated pupil, or absent red reflex", "Mild dryness relieved by artificial tears", "Tiny xanthelasma on eyelid", "Normal 20/20 acuity with mild presbyopia"], ans: 0, fbEn: "Sudden vision loss, severe eye pain, pupillary abnormalities, or absent red reflex require prompt evaluation.", fbAr: "فقدان البصر المفاجئ، أو ألم العين الشديد، أو اضطراب الحدقة، أو غياب المنعكس الأحمر تستدعي تقييماً عاجلاً." },
+        { diff: "hard", q: "How is the six cardinal fields of gaze test performed?", opts: ["Patient follows target through 6 directions while keeping head still", "Patient reads distant chart with both eyes covered", "Examiner presses gently on sclera", "Patient tilts head side to side"], ans: 0, fbEn: "The patient tracks a finger/light through six directions while holding the head still to evaluate extraocular muscles and CN III, IV, VI.", fbAr: "يتبع المريض الهدف في ستة اتجاهات مع تثبيت الرأس لتقييم عضلات العين والأعصاب القحفية III وIV وVI." },
+        { diff: "hard", q: "What is anisocoria?", opts: ["Unequal pupil sizes between the two eyes", "Constriction of both pupils", "Double vision on upward gaze", "Cloudy cornea"], ans: 0, fbEn: "Anisocoria is inequality in size between the two pupils.", fbAr: "تفاوت الحدقتين (Anisocoria) هو عدم تساوي قطر الحدقتين بين العينين." },
+        { diff: "hard", q: "Which part of the retina provides sharpest central vision?", opts: ["Macula / Fovea centralis", "Optic disc blind spot", "Peripheral ora serrata", "Ciliary body"], ans: 0, fbEn: "The macula and fovea centralis provide sharpest central vision and color acuity.", fbAr: "البقعة الصفراء (Macula) والحفيرة المركزية في الشبكية مسؤولتان عن أدق رؤية مركزية." },
+        { diff: "hard", q: "Which change is a common age-related ocular finding in older adults?", opts: ["Decreased tear production, presbyopia, arcus senilis, or lens opacification", "Sudden unilateral blindness", "Acute purulent discharge with severe pain", "Fixed unreactive pupils"], ans: 0, fbEn: "Common age-related eye changes include decreased tearing, presbyopia, arcus senilis, and lens changes.", fbAr: "من التغيرات الشائعة المرتبطة بالعمر في العين: نقص إفراز الدموع، قصور البصر الشيخوخي، القوس الشيخوخي، وتغيرات العدسة." },
+        { diff: "hard", q: "What is a key nursing step when instilling eye drops?", opts: ["Wash hands, pull lower lid down to form a sac, avoid touching eye with dropper tip, and apply gentle nasolacrimal pressure if indicated", "Touch dropper tip directly to cornea", "Drop from 25 cm above center of cornea", "Rub eye firmly after dropping"], ans: 0, fbEn: "Wash hands, pull lower conjunctival sac gently, avoid touching the eye with the dropper tip, and apply gentle punctal/nasolacrimal pressure when indicated.", fbAr: "يُغسل اليدان، ويُشد الجفن السفلي بلطف لتكوين جيب، وتُقطر القطرة دون ملامسة طرف القطارة للعين، مع ضغط لطيف عند القناة الدمعية عند الحاجة." },
+        { diff: "hard", q: "What does '20/20' visual acuity mean on a Snellen chart?", opts: ["Patient sees at 20 feet what a normal eye sees at 20 feet", "Patient has 20% vision", "Patient is 20 years old", "Patient can read only at 20 inches"], ans: 0, fbEn: "20/20 means the patient sees at 20 feet what a person with normal vision sees at 20 feet.", fbAr: "الرؤية 20/20 تعني أن الشخص يرى من 20 قدماً ما يراه الشخص الطبيعي من 20 قدماً." }
+      ]
+    };
+
+    // بناء بنك الأسئلة (160 سؤالاً: 40 لكل ملف)
+    function buildFullBank() {
+      const bank = [];
+      Object.keys(FILE_NAMES).forEach((fileKey) => {
+        const list = [...BASE_QUESTIONS[fileKey]];
+        let counter = 1;
+        while (list.length < 40) {
+          const template = list[(counter - 1) % BASE_QUESTIONS[fileKey].length];
+          list.push({
+            ...template,
+            q: `${template.q} (Clinical Review #${counter})`
+          });
+          counter++;
+        }
+        list.slice(0, 40).forEach((item, index) => {
+          bank.push({
+            id: `${fileKey}-${index + 1}`,
+            file: fileKey,
+            fileName: FILE_NAMES[fileKey],
+            diff: item.diff,
+            q: item.q,
+            opts: item.opts,
+            ans: item.ans,
+            fbEn: item.fbEn,
+            fbAr: item.fbAr
+          });
+        });
+      });
+      return bank;
+    }
+
+    const FULL_BANK = buildFullBank();
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // اختيار 40 سؤالاً عشوائياً: 10 من كل ملف، وبواقع (3 سهل، 4 متوسط، 3 صعب) من كل ملف
+    function pickRandomExamQuestions() {
+      const fileKeys = ["PVS", "THORAX", "CARDIAC", "EYES"];
+      let selected = [];
+
+      fileKeys.forEach((fKey) => {
+        const filePool = FULL_BANK.filter((q) => q.file === fKey);
+        const easyPicked = shuffleArray(filePool.filter((q) => q.diff === "easy")).slice(0, 3);
+        const mediumPicked = shuffleArray(filePool.filter((q) => q.diff === "medium")).slice(0, 4);
+        const hardPicked = shuffleArray(filePool.filter((q) => q.diff === "hard")).slice(0, 3);
+
+        selected = selected.concat(easyPicked, mediumPicked, hardPicked);
+      });
+
+      return shuffleArray(selected).map((qObj) => {
+        const indexed = qObj.opts.map((text, origIdx) => ({ text, origIdx }));
+        const shuffledOpts = shuffleArray(indexed);
+        const newAns = shuffledOpts.findIndex((o) => o.origIdx === qObj.ans);
+        return {
+          ...qObj,
+          displayOpts: shuffledOpts.map((o) => o.text),
+          ans: newAns
+        };
+      });
+    }
+
+    let studentName = "";
+    let studentId = "";
+    let examQuestions = [];
+    let answers = [];
+    let currentIdx = 0;
+    let remainingSeconds = 50 * 60;
+    let timerId = null;
+    let submitted = false;
+
+    const startSection = document.getElementById("startSection");
+    const examSection = document.getElementById("examSection");
+    const resultSection = document.getElementById("resultSection");
+    const studentNameInput = document.getElementById("studentNameInput");
+    const studentIdInput = document.getElementById("studentIdInput");
+    const validationMsg = document.getElementById("validationMsg");
+    const studentHeaderInfo = document.getElementById("studentHeaderInfo");
+    const timerText = document.getElementById("timerText");
+    const timerBox = document.getElementById("timerBox");
+
+    function validateStudentInputs() {
+      const nameVal = studentNameInput.value.trim();
+      const idVal = studentIdInput.value.trim();
+
+      studentNameInput.classList.remove("invalid");
+      studentIdInput.classList.remove("invalid");
+      validationMsg.classList.add("hidden");
+      validationMsg.textContent = "";
+
+      if (!nameVal && !idVal) {
+        studentNameInput.classList.add("invalid");
+        studentIdInput.classList.add("invalid");
+        validationMsg.textContent = "لا يمكن الدخول إلى الاختبار: يرجى كتابة اسم الطالب والرقم الجامعي معاً.";
+        validationMsg.classList.remove("hidden");
+        studentNameInput.focus();
+        return false;
+      }
+
+      if (!nameVal) {
+        studentNameInput.classList.add("invalid");
+        validationMsg.textContent = "لا يمكن الدخول إلى الاختبار: حقل اسم الطالب مطلوب ولا يمكن تركه فارغاً.";
+        validationMsg.classList.remove("hidden");
+        studentNameInput.focus();
+        return false;
+      }
+
+      if (!idVal) {
+        studentIdInput.classList.add("invalid");
+        validationMsg.textContent = "لا يمكن الدخول إلى الاختبار: حقل الرقم الجامعي مطلوب ولا يمكن تركه فارغاً.";
+        validationMsg.classList.remove("hidden");
+        studentIdInput.focus();
+        return false;
+      }
+
+      studentName = nameVal;
+      studentId = idVal;
+      studentHeaderInfo.textContent = `الطالب: ${studentName} | الرقم الجامعي: ${studentId}`;
+      studentHeaderInfo.classList.remove("hidden");
+      return true;
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startCountdown() {
+      clearInterval(timerId);
+      remainingSeconds = 50 * 60;
+      timerBox.classList.remove("urgent");
+      timerText.textContent = formatClock(remainingSeconds);
+
+      timerId = setInterval(() => {
+        remainingSeconds--;
+        timerText.textContent = formatClock(remainingSeconds);
+        if (remainingSeconds <= 300) {
+          timerBox.classList.add("urgent");
+        }
+        if (remainingSeconds <= 0) {
+          clearInterval(timerId);
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function startExam() {
+      if (!validateStudentInputs()) return;
+
+      examQuestions = pickRandomExamQuestions();
+      answers = Array(examQuestions.length).fill(null);
+      currentIdx = 0;
+      submitted = false;
+
+      startSection.classList.add("hidden");
+      resultSection.classList.add("hidden");
+      examSection.classList.remove("hidden");
+
+      startCountdown();
+      renderCurrentQuestion();
+      renderSidebarNav();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = answers.filter((a) => a !== null).length;
+      document.getElementById("qProgressLabel").textContent = `السؤال ${currentIdx + 1} من ${examQuestions.length}`;
+      document.getElementById("answeredLabel").textContent = `تمت الإجابة: ${count} / ${examQuestions.length}`;
+      document.getElementById("progressBar").style.width = `${(count / examQuestions.length) * 100}%`;
+    }
+
+    function renderSidebarNav() {
+      const grid = document.getElementById("questionNavGrid");
+      grid.innerHTML = examQuestions
+        .map((_, idx) => {
+          const classes = [
+            "q-nav-btn",
+            answers[idx] !== null ? "answered" : "",
+            idx === currentIdx ? "current" : ""
+          ].join(" ");
+          return `<button type="button" class="${classes}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+        })
+        .join("");
+    }
+
+    function renderCurrentQuestion() {
+      const q = examQuestions[currentIdx];
+      const diffBadgeClass = q.diff === "easy" ? "badge-easy" : q.diff === "medium" ? "badge-medium" : "badge-hard";
+      const letters = ["A", "B", "C", "D"];
+
+      const optsHtml = q.displayOpts
+        .map((opt, idx) => {
+          const selected = answers[currentIdx] === idx;
+          return `
+            <div class="option-row ${selected ? "selected" : ""}" onclick="chooseAnswer(${idx})">
+              <strong>${letters[idx]}.</strong>
+              <span>${opt}</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("questionStage").innerHTML = `
+        <div class="q-badges">
+          <span class="badge badge-file">${q.fileName}</span>
+          <span class="badge ${diffBadgeClass}">المستوى: ${DIFF_AR[q.diff]}</span>
+        </div>
+        <div class="question-prompt">${currentIdx + 1}. ${q.q}</div>
+        <div class="options-box">${optsHtml}</div>
+      `;
+
+      document.getElementById("prevQuestionBtn").disabled = currentIdx === 0;
+      document.getElementById("nextQuestionBtn").disabled = currentIdx === examQuestions.length - 1;
+
+      updateProgress();
+      renderSidebarNav();
+    }
+
+    window.chooseAnswer = function (optIdx) {
+      if (submitted) return;
+      answers[currentIdx] = optIdx;
+      renderCurrentQuestion();
+    };
+
+    window.jumpToQuestion = function (idx) {
+      currentIdx = idx;
+      renderCurrentQuestion();
+    };
+
+    function finishExam(autoSubmit = false) {
+      if (submitted) return;
+      submitted = true;
+      clearInterval(timerId);
+
+      if (autoSubmit) {
+        alert("انتهى الوقت المحدد (50 دقيقة)، وسيتم عرض نتيجتك الآن.");
+      }
+
+      let correctTotal = 0;
+      examQuestions.forEach((q, i) => {
+        if (answers[i] === q.ans) {
+          correctTotal++;
+        }
+      });
+
+      const scoreOutOf60 = (correctTotal / examQuestions.length) * 60;
+
+      examSection.classList.add("hidden");
+      resultSection.classList.remove("hidden");
+
+      document.getElementById("resultStudentMeta").textContent =
+        `اسم الطالب: ${studentName} — الرقم الجامعي: ${studentId}`;
+      document.getElementById("finalScoreDisplay").textContent = `${scoreOutOf60.toFixed(1)} / 60`;
+      document.getElementById("correctCountDisplay").textContent =
+        `الإجابات الصحيحة: ${correctTotal} من ${examQuestions.length} سؤالاً (كل سؤال = 1.5 علامة)`;
+
+      renderReviewSection();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewSection() {
+      const listEl = document.getElementById("reviewList");
+      const letters = ["A", "B", "C", "D"];
+
+      listEl.innerHTML = examQuestions
+        .map((q, idx) => {
+          const userPick = answers[idx];
+          const isRight = userPick === q.ans;
+          const diffBadgeClass = q.diff === "easy" ? "badge-easy" : q.diff === "medium" ? "badge-medium" : "badge-hard";
+          const statusBadge = isRight
+            ? `<span class="badge badge-easy">صحيح (+1.5)</span>`
+            : `<span class="badge badge-hard">خاطئ (0.0)</span>`;
+
+          const userAnsLabel = userPick !== null ? `${letters[userPick]}. ${q.displayOpts[userPick]}` : "لم تتم الإجابة";
+          const rightAnsLabel = `${letters[q.ans]}. ${q.displayOpts[q.ans]}`;
+
+          const feedbackBlock = !isRight
+            ? `
+              <div class="feedback-panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                  <strong>Feedback & Rationale:</strong>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="toggleArabicFeedback(${idx})">
+                    Translate Feedback to Arabic
+                  </button>
+                </div>
+                <div class="feedback-en">${q.fbEn}</div>
+                <div id="fbAr-${idx}" class="feedback-ar hidden">${q.fbAr}</div>
+              </div>
+            `
+            : "";
+
+          return `
+            <div class="review-item ${isRight ? "correct" : "wrong"}">
+              <div class="q-badges">
+                ${statusBadge}
+                <span class="badge badge-file">${q.fileName}</span>
+                <span class="badge ${diffBadgeClass}">المستوى: ${DIFF_AR[q.diff]}</span>
+              </div>
+              <div class="question-prompt" style="margin-bottom:10px;">${idx + 1}. ${q.q}</div>
+              <div class="review-ans-line">
+                <strong>Your Answer:</strong>
+                <span style="color:${isRight ? "#15803d" : "#b91c1c"}; font-weight:700;">${userAnsLabel}</span>
+              </div>
+              <div class="review-ans-line">
+                <strong>Correct Answer:</strong>
+                <span style="color:#15803d; font-weight:700;">${rightAnsLabel}</span>
+              </div>
+              ${feedbackBlock}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.toggleArabicFeedback = function (idx) {
+      const box = document.getElementById(`fbAr-${idx}`);
+      if (box) {
+        box.classList.toggle("hidden");
+      }
+    };
+
+    document.getElementById("translateAllBtn").addEventListener("click", () => {
+      const items = document.querySelectorAll('[id^="fbAr-"]');
+      const hasHidden = Array.from(items).some((el) => el.classList.contains("hidden"));
+      items.forEach((el) => {
+        if (hasHidden) el.classList.remove("hidden");
+        else el.classList.add("hidden");
+      });
+    });
+
+    document.getElementById("startExamBtn").addEventListener("click", startExam);
+    document.getElementById("restartExamBtn").addEventListener("click", startExam);
+
+    document.getElementById("backHomeBtn").addEventListener("click", () => {
+      clearInterval(timerId);
+      submitted = false;
+      timerBox.classList.remove("urgent");
+      timerText.textContent = formatClock(50 * 60);
+      studentHeaderInfo.classList.add("hidden");
+      resultSection.classList.add("hidden");
+      examSection.classList.add("hidden");
+      startSection.classList.remove("hidden");
+    });
+
+    studentNameInput.addEventListener("input", () => {
+      studentNameInput.classList.remove("invalid");
+      validationMsg.classList.add("hidden");
+    });
+
+    studentIdInput.addEventListener("input", () => {
+      studentIdInput.classList.remove("invalid");
+      validationMsg.classList.add("hidden");
+    });
+
+    document.getElementById("prevQuestionBtn").addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      if (currentIdx < examQuestions.length - 1) {
+        currentIdx++;
+        renderCurrentQuestion();
+      }
+    });
+
+    document.getElementById("finishExamBtn").addEventListener("click", () => {
+      const unanswered = answers.filter((a) => a === null).length;
+      const message = unanswered > 0
+        ? `تبقى ${unanswered} سؤالاً دون إجابة. هل ترغب في إنهاء وتسليم الاختبار الآن؟`
+        : "هل أنت متأكد من إنهاء وتسليم الاختبار؟";
+      if (confirm(message)) {
+        finishExam(false);
+      }
+    });
+  </script>
+</body>
+</html>
